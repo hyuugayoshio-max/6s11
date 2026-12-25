@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2f2f2f">
+<title>6話S11</title>
+<style>
+:root { --u: 1px; }
+@media (max-width: 600px) { :root { --u: calc(100vw / 390); } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; overflow: hidden; background: #000; overscroll-behavior: none;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body { display: flex; align-items: center; justify-content: center; }
+#phone {
+  position: relative; overflow: hidden; background: #000;
+  width: 390px; height: min(844px, 100vh);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+@media (max-width: 600px) { #phone { width: 100vw; height: 100vh; height: 100dvh; } }
+
+.screen { position: absolute; inset: 0; display: none; flex-direction: column; }
+.screen.on { display: flex; }
+
+/* 上端の時刻・電池 */
+.status {
+  flex: none; height: calc(var(--u) * 44); padding: 0 calc(var(--u) * 22);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: calc(var(--u) * 16); font-weight: 600; position: relative;
+}
+
+/* 1・3 ロック画面 */
+.lock { color: #fff; background: #2f2f2f url("wallpaper.jpg") center / cover no-repeat; }
+.lock svg { display: block; fill: #fff; }
+.lock .clock { text-align: center; margin-top: calc(var(--u) * 66); color: #f4f5f7; text-shadow: 0 0 calc(var(--u) * 14) rgba(0,0,0,.35); }
+.time { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.lock .time { font-size: calc(var(--u) * 102); font-weight: 700; line-height: 1.1; }
+.notice {
+  margin: auto calc(var(--u) * 12) 0; padding: calc(var(--u) * 12) calc(var(--u) * 14) calc(var(--u) * 15);
+  background: rgba(232,232,232,.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  color: #111; border-radius: calc(var(--u) * 18); line-height: 1.5;
+}
+.notice .from { display: flex; align-items: center; font-size: calc(var(--u) * 14); color: #555; margin-bottom: calc(var(--u) * 6); }
+.notice .from svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); margin-right: calc(var(--u) * 7); }
+.notice .from span { margin-left: auto; }
+.notice b { display: block; font-size: calc(var(--u) * 19); }
+.notice p { font-size: calc(var(--u) * 19); }
+.keys { display: flex; justify-content: space-between; margin: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 49); }
+#s1 .keys { margin-top: auto; }
+.keys div { width: calc(var(--u) * 58); height: calc(var(--u) * 58); border-radius: 50%; background: rgba(30,30,30,.55); display: flex; align-items: center; justify-content: center; }
+.keys svg { width: calc(var(--u) * 26); height: calc(var(--u) * 26); }
+.lock::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * 8); width: calc(var(--u) * 138); height: calc(var(--u) * 4); margin-left: calc(var(--u) * -69); border-radius: calc(var(--u) * 2); background: #fff; }
+
+/* 2 アラーム */
+.alarm::before { content: ""; position: absolute; inset: calc(var(--u) * -40); background: #2f2f2f url("wallpaper.jpg") center / cover no-repeat; filter: blur(calc(var(--u) * 22)) brightness(.62) saturate(1.5); }
+.alarm > div { position: relative; }
+.alarm { background: #1c1a18; color: #fff; text-align: center; }
+.alarm .time { margin-top: calc(var(--u) * 130); font-size: calc(var(--u) * 108); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.alarm .label { margin-top: calc(var(--u) * 18); font-size: calc(var(--u) * 25); font-weight: 500; line-height: 1.6; }
+.alarm .btns { margin-top: auto; padding: 0 calc(var(--u) * 32) calc(var(--u) * 64); }
+.alarm .btns div { height: calc(var(--u) * 72); border-radius: calc(var(--u) * 14); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 24); font-weight: 600; }
+.alarm .stop { background: #f0b04a; color: #2a1c08; }
+.alarm .snooze { margin-top: calc(var(--u) * 16); border: calc(var(--u) * 1.5) solid rgba(243,239,230,.6); }
+
+/* 4・5 ブラウザ */
+.web { background: #fffefb; color: #26221d; }
+.web .status, .web .bar { background: #ebe8e1; }
+.web .bar { flex: none; padding: calc(var(--u) * 4) calc(var(--u) * 14) calc(var(--u) * 12); border-bottom: 1px solid #d5d0c5; }
+.web .url { height: calc(var(--u) * 44); border-radius: calc(var(--u) * 8); background: #fff; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 18); }
+.page { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-y; }
+.page::-webkit-scrollbar { display: none; }
+.site { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 70); padding: 0 calc(var(--u) * 20); background: #fbf9f3; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; font-size: calc(var(--u) * 30); font-weight: 500; letter-spacing: .2em; color: #173b2f; }
+.menu { width: calc(var(--u) * 27); height: calc(var(--u) * 18); border-top: calc(var(--u) * 1.5) solid; border-bottom: calc(var(--u) * 1.5) solid; position: relative; }
+.menu::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--u) * .75); height: calc(var(--u) * 1.5); background: currentColor; }
+.nav { display: flex; justify-content: space-between; align-items: center; height: calc(var(--u) * 42); padding: 0 calc(var(--u) * 18); background: #1f4d3d; color: #d5e3d9; font-size: calc(var(--u) * 15); white-space: nowrap; }
+.nav b { color: #fff; font-weight: 500; line-height: calc(var(--u) * 30); margin-top: calc(var(--u) * 2); border-bottom: calc(var(--u) * 2) solid #e3b04b; }
+.hero { position: relative; overflow: hidden; padding: calc(var(--u) * 16) calc(var(--u) * 20) calc(var(--u) * 26); background: linear-gradient(155deg, #f8f3e1 20%, #cfe0c6); border-bottom: 1px solid #a9c3a2; }
+.hero .leaf { position: absolute; right: calc(var(--u) * -34); top: calc(var(--u) * -26); width: calc(var(--u) * 230); height: calc(var(--u) * 230); fill: rgba(74,132,84,.20); stroke: #3f7a4f; stroke-width: 1; opacity: .55; }
+.hero > div, .hero h1 { position: relative; }
+.crumb { font-size: calc(var(--u) * 13.5); color: #75695a; white-space: nowrap; }
+.day { display: flex; align-items: center; gap: calc(var(--u) * 12); margin-top: calc(var(--u) * 24); font-size: calc(var(--u) * 17); color: #5d5347; }
+.day span { background: #b5532d; color: #fff; font-size: calc(var(--u) * 14); letter-spacing: .06em; padding: calc(var(--u) * 3) calc(var(--u) * 11); }
+h1 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; margin-top: calc(var(--u) * 16); font-size: calc(var(--u) * 30); font-weight: 500; line-height: 1.5; letter-spacing: .02em; white-space: nowrap; }
+h1 small { display: block; font-size: calc(var(--u) * 20); color: #1f6148; letter-spacing: .05em; }
+.article { padding: calc(var(--u) * 24) calc(var(--u) * 20) 0; }
+.body { font-size: calc(var(--u) * 18); line-height: 2; }
+
+h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; margin: calc(var(--u) * 34) 0 calc(var(--u) * 14); padding-left: calc(var(--u) * 12); border-left: calc(var(--u) * 4) solid #1f6148; font-size: calc(var(--u) * 23); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+#s4 table { width: calc(100% + var(--u) * 12); margin-left: calc(var(--u) * -6); }
+table { width: 100%; margin-bottom: calc(var(--u) * 110); border-collapse: collapse; table-layout: fixed; }
+th, td { text-align: left; white-space: nowrap; }
+th { font-size: calc(var(--u) * 15); font-weight: 600; color: #1f6148; letter-spacing: .08em; padding: calc(var(--u) * 8) 0 calc(var(--u) * 10); border-bottom: calc(var(--u) * 1.5) solid #1f6148; }
+th:first-child { width: 68%; padding-left: calc(var(--u) * 34); }
+td { height: calc(var(--u) * 64); border-bottom: 1px solid #d3dccd; }
+td:first-child { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; font-size: calc(var(--u) * 19.5); font-weight: 600; }
+td:last-child { font-size: calc(var(--u) * 17); color: #453d33; }
+td i { display: inline-block; width: calc(var(--u) * 34); font: 400 calc(var(--u) * 13)/1 "Helvetica Neue", Arial, sans-serif; color: #b5532d; }
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <section class="screen lock on" id="s1">
+    <div class="status"></div>
+    <div class="clock"><div class="time">18:00</div></div>
+    <div class="keys">
+      <div><svg viewBox="0 0 24 24"><path d="M7 2h10v3H7zM7 6.500h10l-2.500 4V22h-5V10.500z"/></svg></div>
+      <div><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 6h4l1.500-2h7L17 6h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm9 2.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></div>
+    </div>
+  </section>
+
+  <section class="screen alarm" id="s2">
+    <div class="status"></div>
+    <div class="time">18:00</div>
+    <div class="label">新楡新人賞・一次選考結果</div>
+    <div class="btns"><div class="stop">停止</div><div class="snooze">スヌーズ</div></div>
+  </section>
+
+  <section class="screen lock" id="s3">
+    <div class="status"></div>
+    <div class="clock"><div class="time">18:00</div></div>
+    <div class="notice">
+      <div class="from"><svg viewBox="0 0 22 22"><rect width="22" height="22" rx="5" style="fill:#444"/><path d="M5.500 15.500V14.500l1.200-1.500V9.500a4.300 4.300 0 0 1 8.600 0V13l1.200 1.500v1zM9.300 16.500h3.400a1.700 1.700 0 0 1-3.400 0z"/></svg>お知らせ<span>今</span></div>
+      <b>第27回 新楡新人賞</b>
+      <p>一次選考結果を発表しました</p>
+    </div>
+    <div class="keys">
+      <div><svg viewBox="0 0 24 24"><path d="M7 2h10v3H7zM7 6.500h10l-2.500 4V22h-5V10.500z"/></svg></div>
+      <div><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 6h4l1.500-2h7L17 6h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm9 2.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></div>
+    </div>
+  </section>
+
+  <section class="screen web" id="s4">
+    <div class="status"></div>
+    <div class="bar"><div class="url">bungei-shinyu.jp</div></div>
+    <div class="page">
+      <div class="site">新楡社<div class="menu"></div></div>
+      <div class="nav"><span>新刊</span><span>文芸誌「新楡」</span><b>新人賞</b><span>連載</span><span>イベント</span></div>
+      <div class="hero"><svg class="leaf" viewBox="0 0 230 230"><path fill="none" d="M228 20C180 40 130 78 92 150"/><path transform="translate(196 35) rotate(118)" d="M0 0C13.2 -24.8 42.9 -19.8 66 0C46.2 15.8 16.5 19.8 0 0zM0 0L66 0M11.9 0L20.5 -11.5M11.9 0L20.5 10.1M21.1 0L29.7 -15.2M21.1 0L29.7 13.3M30.4 0L38.9 -16.2M30.4 0L38.9 14.3M39.6 0L48.2 -14.5M39.6 0L48.2 12.7M48.8 0L57.4 -10.2M48.8 0L57.4 9.0"/><path transform="translate(180 44) rotate(192)" d="M0 0C12.0 -22.5 39.0 -18.0 60 0C42.0 14.4 15.0 18.0 0 0zM0 0L60 0M10.8 0L18.6 -10.5M10.8 0L18.6 9.2M19.2 0L27.0 -13.8M19.2 0L27.0 12.1M27.6 0L35.4 -14.7M27.6 0L35.4 13.0M36.0 0L43.8 -13.2M36.0 0L43.8 11.6M44.4 0L52.2 -9.3M44.4 0L52.2 8.2"/><path transform="translate(150 68) rotate(98)" d="M0 0C14.8 -27.8 48.1 -22.2 74 0C51.8 17.8 18.5 22.2 0 0zM0 0L74 0M13.3 0L22.9 -12.9M13.3 0L22.9 11.4M23.7 0L33.3 -17.0M23.7 0L33.3 15.0M34.0 0L43.7 -18.2M34.0 0L43.7 16.0M44.4 0L54.0 -16.2M44.4 0L54.0 14.3M54.8 0L64.4 -11.5M54.8 0L64.4 10.1"/><path transform="translate(142 75) rotate(176)" d="M0 0C12.4 -23.2 40.3 -18.6 62 0C43.4 14.9 15.5 18.6 0 0zM0 0L62 0M11.2 0L19.2 -10.8M11.2 0L19.2 9.5M19.8 0L27.9 -14.3M19.8 0L27.9 12.5M28.5 0L36.6 -15.2M28.5 0L36.6 13.4M37.2 0L45.3 -13.6M37.2 0L45.3 12.0M45.9 0L53.9 -9.6M45.9 0L53.9 8.5"/><path transform="translate(116 108) rotate(72)" d="M0 0C14.0 -26.2 45.5 -21.0 70 0C49.0 16.8 17.5 21.0 0 0zM0 0L70 0M12.6 0L21.7 -12.2M12.6 0L21.7 10.7M22.4 0L31.5 -16.1M22.4 0L31.5 14.2M32.2 0L41.3 -17.2M32.2 0L41.3 15.1M42.0 0L51.1 -15.3M42.0 0L51.1 13.5M51.8 0L60.9 -10.9M51.8 0L60.9 9.5"/><path transform="translate(110 117) rotate(164)" d="M0 0C11.2 -21.0 36.4 -16.8 56 0C39.2 13.4 14.0 16.8 0 0zM0 0L56 0M10.1 0L17.4 -9.8M10.1 0L17.4 8.6M17.9 0L25.2 -12.9M17.9 0L25.2 11.3M25.8 0L33.0 -13.8M25.8 0L33.0 12.1M33.6 0L40.9 -12.3M33.6 0L40.9 10.8M41.4 0L48.7 -8.7M41.4 0L48.7 7.6"/><path transform="translate(92 150) rotate(118)" d="M0 0C12.4 -23.2 40.3 -18.6 62 0C43.4 14.9 15.5 18.6 0 0zM0 0L62 0M11.2 0L19.2 -10.8M11.2 0L19.2 9.5M19.8 0L27.9 -14.3M19.8 0L27.9 12.5M28.5 0L36.6 -15.2M28.5 0L36.6 13.4M37.2 0L45.3 -13.6M37.2 0L45.3 12.0M45.9 0L53.9 -9.6M45.9 0L53.9 8.5"/></svg>
+        <div class="crumb">ホーム ＞ 新人賞 ＞ 選考経過</div>
+        <div class="day"><span>お知らせ</span></div>
+        <h1><small>第27回 新楡新人賞</small>一次選考通過作品発表</h1>
+      </div>
+      <div class="article">
+        <div class="body">第27回新楡新人賞には、<br>1,926編のご応募をいただきました。<br>厳正なる選考の結果、<br>以下の40編が一次選考を<br>通過しました。</div>
+        <h2>一次選考通過作品（40編）</h2>
+        <table>
+          <thead><tr><th>作品名</th><th>ペンネーム</th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* 作品名とペンネーム（差し替えはここ） */
+var LIST = [
+  ["冷蔵庫の裏の海", "沓沢 透子"],
+  ["母の踏み台", "野々垣 衛"],
+  ["十一月の水位計", "宇津木 朔"],
+  ["留守番電話に鳴く鳥", "真壁 みなも"],
+  ["塩を量る", "蓮見 灯二"],
+  ["仮縫いの町", "椋本 冴"],
+  ["踏切番の娘たち", "古賀野 ちどり"],
+  ["乾物屋の二階", "鳴瀬 十和"],
+  ["鳩小屋の冬じまい", "伊豆倉 啓"],
+  ["午前四時の団地", "榎並 しづ"],
+  ["祖父の補聴器", "戸叶 凪人"],
+  ["あかるい納屋", "帆足 文緒"],
+  ["渡り廊下の魚", "御厨 ひさぎ"],
+  ["耳のうしろの川", "櫛引 亮"],
+  ["爪を切る順番", "海老沼 すず"],
+  ["日なたの測量士", "相馬原 圭"],
+  ["ぬるい雪", "壬生 ことり"],
+  ["銭湯のない地図", "鷺谷 いつき"],
+  ["遠縁の犬", "土師 航太郎"],
+  ["バス停まで二キロ", "小此木 なつめ"],
+  ["わたしの知らない鍋", "綿貫 燈"],
+  ["砂利を踏む音だけ", "根来 巴"],
+  ["みずうみ荘の管理人", "柘植 庸介"],
+  ["折り返し地点の柿", "四方田 みお"],
+  ["借りた傘の名前", "雨森 仁一"],
+  ["半分だけの表札", "笹目 はる"],
+  ["夜勤明けの向日葵", "保科 礼次"],
+  ["空き地係", "久慈 まどか"],
+  ["ひだり利きの葬列", "檜垣 蒼"],
+  ["石鹸工場の裏門", "栗栖 庄吾"],
+  ["妹の自転車を売る", "苗代 ゆき"],
+  ["苔と電熱器", "ウスイ 硝子"],
+  ["声のない回覧板", "飛鳥井 梢"],
+  ["くちなしの検針票", "安食 瞬"],
+  ["鉄塔のある食卓", "月舘 しのぶ"],
+  ["三度目の転居届", "砂子 倫太郎"],
+  ["魚影、その他の届け物", "門馬 有"],
+  ["網戸ごしの八月", "樫尾 ミチル"],
+  ["裸足の配達員", "日置 楓太"],
+  ["蝋梅を待つ部屋", "穂刈 澄江"]
+];
+var tb = document.getElementById("list");
+LIST.forEach(function (r, n) {
+  var tr = tb.insertRow();
+  var c = tr.insertCell(), no = document.createElement("i");
+  no.textContent = ("00" + (n + 1)).slice(-3);
+  c.appendChild(no);
+  c.appendChild(document.createTextNode(r[0]));
+  tr.insertCell().textContent = r[1];
+});
+
+var phone = document.getElementById("phone");
+var screens = [].slice.call(document.querySelectorAll(".screen"));
+var now = 0, downAt = 0, downX = 0, downY = 0, skip = false;
+
+/* スマホ本体の時刻表示の背景を、画面の色に合わせる */
+var topColor = ["#2f2f2f", "#1c1a18", "#2f2f2f", "#ebe8e1"];
+function paintTop() {
+  var c = topColor[now];
+  document.querySelector('meta[name="theme-color"]').content = c;
+  if (window.matchMedia("(max-width: 600px)").matches) {
+    document.documentElement.style.background = c;
+    document.body.style.background = c;
+  }
+}
+var wp = new Image();
+wp.onload = function () { topColor[0] = topColor[2] = "#324D7A"; topColor[1] = "#1f2f4b"; paintTop(); };
+wp.src = "wallpaper.jpg";
+
+function show(n) {
+  now = n;
+  paintTop();
+  screens.forEach(function (s, i) { s.classList.toggle("on", i === n); });
+  var p = screens[n].querySelector(".page");
+  if (p) p.scrollTop = 0;
+}
+
+/* 画面上端を1秒長押しして離すと最初に戻る（スマホでは全画面表示にもなる） */
+phone.addEventListener("pointerdown", function (e) {
+  downAt = Date.now(); downX = e.clientX; downY = e.clientY; skip = false;
+});
+phone.addEventListener("pointerup", function (e) {
+  var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 12;
+  var top = downY - phone.getBoundingClientRect().top < 60;
+  if (moved) { skip = true; return; }
+  if (top && Date.now() - downAt >= 1000) {
+    skip = true;
+    show(0);
+    var el = document.documentElement;
+    if (e.pointerType === "touch" && el.requestFullscreen && !document.fullscreenElement) {
+      el.requestFullscreen().catch(function () {});
+    }
+  }
+});
+/* タップで次へ。サイトのページが最後（下へスクロールで40編） */
+phone.addEventListener("click", function () {
+  if (skip) { skip = false; return; }
+  if (now < screens.length - 1) show(now + 1);
+});
+paintTop();
+document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>
